@@ -1,201 +1,104 @@
-# GUIDER-LANKA
 
-A Smart Digital Platform for Fair Allocation of Tour Guides in Sri Lanka.
+# 🇱🇰 Guider Lanka Platform
 
-## Overview
+### Smart Digital Platform for Tour Guide Allocation in Sri Lanka
 
-GUIDER-LANKA is a web-based platform that connects registered travel agencies with qualified tour guides in Sri Lanka. The system addresses the problem of unfair job distribution, favoritism, and underutilization of qualified professionals by implementing a smart, transparent allocation algorithm.
+Guider Lanka is a digital platform designed to simplify and improve the process of connecting tourists with tour guides in Sri Lanka. It aims to provide a convenient and accessible solution for tour guide allocation through a centralized digital platform.
 
-## Features
+## 📌 Project Overview
 
-### For Tour Guides
-- Fair job opportunities through unbiased algorithm
-- Digital profile visible to all registered agencies
-- Availability calendar to manage bookings
-- Instant notifications for new job offers
-- Growing reputation through job history
+The Guider Lanka Platform focuses on making tour guide allocation more organized and accessible by providing a digital environment for managing tour guide-related services.
 
-### For Travel Agencies
-- Find verified guides in minutes not hours
-- Filter by language, specialization, and district
-- Transparent guide profiles and credentials
-- Reduced manual work and phone calls
-- Track all past and current tour allocations
+## ✨ Key Features
 
-### For Administrators
-- Dashboard with statistics and charts
-- Approve/reject guide and agency registrations
-- Monitor all jobs, allocations, and fairness metrics
-- Export reports in CSV format
-- System health monitoring
+- Digital tour guide allocation platform.
+- Centralized management of platform-related information.
+- Backend services for application functionality.
+- Firebase integration for application-related services.
+- Secure configuration through environment variables.
 
-## Tech Stack
+## 🛠️ Technologies Used
 
-### Frontend
-- React.js with Vite
-- Tailwind CSS
-- Framer Motion for animations
-- Lucide React for icons
-- Recharts for charts
-- React Router DOM v6
-- React Hot Toast for notifications
-- date-fns for date formatting
+- **Frontend:** Web Technologies
+- **Backend:** Node.js
+- **Database & Services:** Firebase
+- **Development Tools:** Git, GitHub
 
-### Backend
-- Node.js with Express.js
-- Firebase Admin SDK
-- CORS, Helmet, Rate Limiting
-- Input validation
+## 📂 Project Structure
 
-### Database & Auth
-- Firebase Authentication (email/password)
-- Firebase Firestore (NoSQL)
-- Firebase Storage (photos/logos)
-
-## Prerequisites
-
-- Node.js v18+
-- npm or yarn
-- Firebase project (for production)
-
-## Setup
-
-### 1. Clone and Install
-
-```bash
-# Frontend setup
-cd frontend
-npm install
-
-# Backend setup
-cd backend
-npm install
-```
-
-### 2. Environment Variables
-
-#### Frontend
-```bash
-cp .env.example .env
-# Fill in your Firebase configuration values
-```
-
-#### Backend
-```bash
-cd backend
-cp .env.example .env
-# Fill in your Firebase service account credentials
-```
-
-### 3. Firebase Setup
-
-1. Create a project at [console.firebase.google.com](https://console.firebase.google.com)
-2. Enable Authentication with Email/Password
-3. Create Firestore database
-4. Enable Storage
-5. Download service account key for backend
-6. Copy Firebase config for frontend
-
-### 4. Run Development Servers
-
-```bash
-# Start frontend (from root)
-npm run dev
-# Frontend runs at http://localhost:5173
-
-# Start backend (from backend/)
-cd backend
-npm run dev
-# Backend runs at http://localhost:5000
-```
-
-### 5. Seed Data
-
-The application includes pre-seeded test data. Login with:
-
-**Admin Account:**
-- Email: `admin@guiderlanka.lk`
-- Password: `Admin@123`
-
-### 6. API Endpoints
-
-Base URL: `http://localhost:5000/api`
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/auth/register-guide` | POST | Register a new guide |
-| `/api/auth/register-agency` | POST | Register a new agency |
-| `/api/auth/login` | POST | Login |
-| `/api/auth/me` | GET | Get current user |
-| `/api/guides` | GET | List all guides |
-| `/api/agencies` | GET | List all agencies |
-| `/api/jobs` | GET/POST | List/Create jobs |
-| `/api/allocations` | GET | List allocations |
-| `/api/notifications` | GET | List notifications |
-| `/api/admin/stats` | GET | Admin statistics |
-| `/api/health` | GET | Health check |
-
-## Architecture
-
-### Fair Matching Algorithm
-
-1. Filter guides by: approved status, availability
-2. Check blocked dates and existing allocations for date conflicts
-3. Filter by required languages and specializations
-4. Sort by:
-   - Lowest jobs completed (fairness priority)
-   - Most matching languages
-   - Same district preference
-   - Highest rating
-
-### Allocation Flow
-
-1. Agency posts a tour requirement
-2. System finds matching guides
-3. Agency selects a guide
-4. Guide receives notification
-5. Guide accepts/rejects the offer
-6. Agency marks tour as completed
-7. Guide's job count updates automatically
-
-## Project Structure
-
-```
-guider-lanka/
+```text
+guider-lanka-platform/
+│
+├── public/
 ├── src/
-│   ├── components/
-│   │   ├── common/        # Reusable components
-│   │   ├── forms/         # Form components
-│   │   └── layout/        # Layout components
-│   ├── pages/
-│   │   ├── auth/          # Login, Register
-│   │   ├── guide/         # Guide Dashboard
-│   │   ├── agency/        # Agency Dashboard
-│   │   └── admin/         # Admin Dashboard
-│   ├── sections/          # Landing page sections
-│   ├── services/          # API services, Mock DB
-│   ├── hooks/             # Custom hooks
-│   ├── types/             # TypeScript types
-│   ├── context/           # Auth context
-│   └── routes/            # Route definitions
 ├── backend/
+│   ├── scripts/
 │   ├── server/
-│   │   ├── config/        # Firebase config
-│   │   ├── controllers/   # Route controllers
-│   │   ├── middleware/    # Auth, validation
-│   │   ├── routes/        # API routes
-│   │   ├── services/      # Matching algorithm
-│   │   └── utils/         # Helpers
-│   └── scripts/           # Seed scripts
-└── dist/                  # Production build
+│   ├── .env.example
+│   └── app.js
+│
+├── firebase.json
+├── firestore.rules
+├── firestore.indexes.json
+├── package.json
+├── package-lock.json
+└── index.html
 ```
 
-## License
+## ⚙️ Installation and Setup
 
-This project is built for academic purposes as a final year project.
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/guider-lanka-platform.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd guider-lanka-platform
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+### 5. Environment Configuration
+
+- Create a `.env` file using the provided `.env.example` file.
+- Add the required Firebase configuration values.
+- Configure other required environment variables.
+- Never share or upload private API keys, passwords, or secret credentials.
+
+### 6. Run the Application
+
+Check the available scripts in the root and backend `package.json` files, then run the appropriate development commands.
+
+## 🔐 Security
+
+- Sensitive credentials should be stored in environment variables.
+- Never commit `.env` files containing private information.
+- Keep Firebase service account credentials secure.
+
+## 🚀 Project Goal
+
+The goal of Guider Lanka is to support Sri Lanka's tourism industry by providing a convenient digital platform for tour guide allocation and management.
+
+## 📄 License
+
+No license has currently been specified for this project.
 
 ## Contact
 
-- Email: zameerramsi890@gmail.com
-- Phone: +94 11 234 5678
-- Location: Colombo, Sri Lanka
+- **Email:** [ruwinkaushalya@gmail.com](mailto:ruwinkaushalya@gmail.com)
+- **Phone:** +94 76 7625 660
+- **Location:** Matara, Sri Lanka
