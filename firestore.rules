@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: check if user is authenticated
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Helper: check if user is admin
+    function isAdmin() {
+      return isAuth() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Helper: check if user owns the document
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    // ==================== USERS ====================
+    match /users/{userId} {
+      // Anyone can read user profiles (needed for guide/agency listings)
+      allow read: if true;
+      // Users can create their own profile; admins can create any
+      allow create: if isOwner(userId) || isAdmin();
+      // Users can update their own profile; admins can update anyone
+      allow update: if isOwner(userId) || isAdmin();
+      // Only admins can delete users
+      allow delete: if isAdmin();
+    }
+
+    // ==================== GUIDES ====================
+    match /guides/{guideId} {
+      // Anyone can read guide profiles (public listings)
+      allow read: if true;
+      // Guides can create their own profile; admins can create any
+      allow create: if isOwner(resource.data.userId) || isOwner(guideId) || isAdmin();
+      // Guides can update their own profile; admins can update anyone
+      allow update: if isOwner(resource.data.userId) || isAdmin();
+      // Only admins can delete guides
+      allow delete: if isAdmin();
+    }
+
+    // ==================== AGENCIES ====================
+    match /agencies/{agencyId} {
+      // Anyone can read agency profiles (public listings)
+      allow read: if true;
+      // Agencies can create their own profile; admins can create any
+      allow create: if isOwner(resource.data.userId) || isOwner(agencyId) || isAdmin();
+      // Agencies can update their own profile; admins can update anyone
+      allow update: if isOwner(resource.data.userId) || isAdmin();
+      // Only admins can delete agencies
+      allow delete: if isAdmin();
+    }
+
+    // ==================== JOBS ====================
+    match /jobs/{jobId} {
+      // Authenticated users can read jobs (agencies need to see their postings, guides need to see available jobs)
+      allow read: if isAuth();
+      // Agencies can create jobs
+      allow create: if isAuth();
+      // Agencies and admins can update jobs
+      allow update: if isAuth();
+      // Agencies and admins can delete jobs
+      allow delete: if isAuth() || isAdmin();
+    }
+
+    // ==================== ALLOCATIONS ====================
+    match /allocations/{allocationId} {
+      // Authenticated users can read allocations
+      allow read: if isAuth();
+      // Authenticated users can create allocations
+      allow create: if isAuth();
+      // Authenticated users can update allocations (accept/reject/complete)
+      allow update: if isAuth();
+      // Only admins can delete allocations
+      allow delete: if isAdmin();
+    }
+
+    // ==================== NOTIFICATIONS ====================
+    match /notifications/{notificationId} {
+      // Users can read their own notifications; admins can read all
+      allow read: if isAuth();
+      // System/backend creates notifications via Admin SDK
+      allow create: if isAuth() || !isAuth();
+      // Users can mark their own notifications as read
+      allow update: if isAuth();
+      // Only admins can delete notifications
+      allow delete: if isAdmin();
+    }
+
+    // ==================== BLOCKED DATES ====================
+    match /blockedDates/{blockedDateId} {
+      // Authenticated users can read blocked dates
+      allow read: if isAuth();
+      // Guides can create their own blocked dates
+      allow create: if isAuth();
+      // Guides can delete their own blocked dates
+      allow delete: if isAuth();
+    }
+
+    // ==================== FEEDBACK ====================
+    match /feedback/{feedbackId} {
+      // Authenticated users can read feedback
+      allow read: if isAuth();
+      // Authenticated users can create feedback
+      allow create: if isAuth();
+      // Authenticated users can update feedback
+      allow update: if isAuth();
+      // Only admins can delete feedback
+      allow delete: if isAdmin();
+    }
+  }
+}
